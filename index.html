@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Para mi niña hermosa Mayra ❤️</title>
+    <meta name="description" content="Sitio web romántico e interactivo hecho solo con HTML y CSS." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg:#0f0f14;
+            --bg-2:#151521;
+            --text:#f4f6ff;
+            --muted:#b9c0ff;
+            --accent:#ff4d6d;
+            --accent-2:#ff8fab;
+            --card:#1b1b28;
+            --ring: 0 0 0 3px rgba(255,77,109,.25);
+        }
+        #toggle-dia:checked ~ main{
+            --bg:#fff6f7;
+            --bg-2:#ffe9ef;
+            --text:#2a2a2a;
+            --muted:#6b7280;
+            --accent:#ff477e;
+            --accent-2:#ff85a1;
+            --card:#ffffffcc;
+        }
+
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            color:var(--text); background: radial-gradient(1200px 600px at 70% -10%, var(--bg-2), transparent),
+                                radial-gradient(1000px 800px at -10% 10%, var(--bg-2), transparent),
+                                var(--bg);
+            overflow-x:hidden;
+        }
+
+        .hearts{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+        .heart{position:absolute; width:14px; height:14px; transform:rotate(45deg); animation:float 12s linear infinite; opacity:.6}
+        .heart:before,.heart:after{content:""; position:absolute; width:14px; height:14px; background:var(--accent); border-radius:50%}
+        .heart:before{left:-7px}
+        .heart:after{top:-7px}
+        @keyframes float{0%{transform:translateY(110vh) rotate(45deg)}100%{transform:translateY(-10vh) rotate(45deg)}}
+
+        header{
+        z-index:20; 
+        backdrop-filter:saturate(120%) blur(8px);
+        background:linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,0));
+    }
+
+        nav{
+            max-width:1100px; margin:auto; display:flex; align-items:center; gap:16px; padding:14px 18px;
+            flex-wrap: wrap;
+        }
+        nav a, nav label{
+            color:var(--text); text-decoration:none; font-weight:600; padding:10px 14px; border-radius:999px; border:1px solid transparent;
+            transition:.2s ease; cursor:pointer; user-select:none;
+        }
+        nav a:hover, nav label:hover{background:var(--card); border-color:#ffffff22}
+
+        .btn{
+            display:inline-block; padding:12px 20px; border-radius:999px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:white; font-weight:700; text-decoration:none; box-shadow:0 8px 24px rgba(255,77,109,.35);
+            transition:.2s ease; border:0;
+        }
+        .btn:hover{transform:translateY(-2px); box-shadow:0 12px 32px rgba(255,77,109,.45)}
+        .youtube-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: #ff0000;
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(255,0,0,.25);
+            transition: transform .2s ease;
+        }
+        .youtube-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255,0,0,.35);
+        }
+        .youtube-btn svg {
+            fill: white;
+        }
+
+        main{position:relative; z-index:1}
+        section{max-width:1100px; margin:0 auto; padding:48px 22px}
+
+        .hero{display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:24px; min-height:70vh}
+        .hero h1{font-family:"Dancing Script", cursive; font-size:clamp(46px, 8vw, 84px); margin:0; line-height:1.05}
+        .hero p{font-size:clamp(16px, 2.2vw, 20px); color:var(--muted)}
+        .tag{display:inline-flex; align-items:center; gap:8px; background:var(--card); padding:8px 12px; border-radius:999px; border:1px solid #ffffff1a}
+
+        .card{
+            background:var(--card); border:1px solid #ffffff1a; border-radius:20px; padding:20px; box-shadow:0 6px 20px rgba(0,0,0,.15);
+        }
+
+        .typewriter{max-width:720px; border-left:3px solid var(--accent); padding:14px 16px; background:#00000020; border-radius:14px}
+        .typewriter p{
+            margin:0; 
+            border-right:2px solid var(--accent);
+            white-space: normal;
+            overflow: visible;
+            width: auto;
+            animation: none;
+        }
+
+        details{background:var(--card); border:1px solid #ffffff1a; border-radius:16px; padding:14px 16px}
+        details+details{margin-top:12px}
+        details summary{cursor:pointer; font-weight:700}
+
+        .grid{display:grid; gap:12px}
+        .grid.gal{grid-template-columns:repeat(auto-fill, minmax(160px,1fr))}
+        .grid .ph{position:relative; border-radius:16px; overflow:hidden; aspect-ratio:1/1; border:1px solid #ffffff1a}
+        .grid .ph img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.05)}
+        .grid .ph a{position:absolute; inset:0}
+
+        .reasons{display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:14px}
+        .flip{perspective:1000px; height:140px}
+        .flip .inner{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .6s}
+        .flip:hover .inner{transform:rotateY(180deg)}
+        .flip .front, .flip .back{position:absolute; inset:0; display:grid; place-items:center; backface-visibility:hidden; border-radius:16px; border:1px solid #ffffff1a}
+        .flip .front{background:linear-gradient(135deg, #ff4d6d33, #ff8fab33)}
+        .flip .back{background:linear-gradient(135deg, #ff8fab33, #ff4d6d33); transform:rotateY(180deg); padding:10px; text-align:center}
+
+        .quiz{display:grid; gap:14px}
+        .q{background:var(--card); border:1px solid #ffffff1a; border-radius:16px; padding:16px}
+        .q h4{margin:0 0 10px 0}
+        .q label{display:block; padding:10px; border-radius:12px; border:1px solid #ffffff18; margin-top:8px; cursor:pointer}
+        .q input{display:none}
+        .q input:checked + label{outline:var(--ring);}
+        .q .ok{display:none; margin-top:10px; font-weight:700; color:#30d158}
+        .q .no{display:none; margin-top:10px; font-weight:700; color:#ff4d6d}
+        .q input.correct:checked ~ .ok{display:block}
+        .q input.wrong:checked ~ .no{display:block}
+
+        .player{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+        .pill{padding:8px 12px; border-radius:999px; background:var(--card); border:1px solid #ffffff1a}
+
+        footer{padding:40px 22px; text-align:center; color:var(--muted)}
+
+        /* Línea de tiempo */
+        .timeline{position:relative; margin-top:30px; padding-left:30px; border-left:2px solid var(--accent);}
+        .timeline div{position:relative; margin-bottom:20px; padding-left:20px;}
+        .timeline div::before{content:''; position:absolute; left:-12px; top:0; width:16px; height:16px; background:var(--accent); border-radius:50%; border:2px solid var(--card)}
+
+        /* Frases aleatorias */
+        .frase{margin-top:20px; font-size:clamp(16px, 2vw, 20px); font-style:italic; text-align:center; color:var(--accent-2)}
+
+        /* Clase para ocultar secciones */
+        .hidden {
+            display: none;
+        }
+
+        /* Corazones adicionales de la animación */
+        .flying-heart {
+            position: fixed;
+            font-size: 24px;
+            color: var(--accent);
+            animation: fly 3s forwards, fade 3s forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-500px) scale(0.5); opacity: 0; }
+        }
+
+        @keyframes fade {
+            0% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Animaciones para las secciones */
+        @keyframes slideInFromTop {
+            0% {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .animar-entrada {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Animaciones para las fotos de la galería */
+        @keyframes floating {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0); }
+        }
+
+        .ph {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            border: 1px solid #ffffff1a;
+            transition: transform 0.3s ease-out;
+            opacity: 0; /* Fotos inicialmente ocultas */
+            transform: scale(0.9);
+        }
+
+        .ph.animate-in {
+            animation: fadeIn 1s ease-out forwards, floating 3s ease-in-out infinite;
+            transform: scale(1);
+        }
+
+        .ph::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 4px solid transparent;
+            border-radius: 16px;
+            pointer-events: none;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+            background: linear-gradient(45deg, var(--accent), var(--accent-2)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+        
+        .ph:hover {
+            transform: scale(1.05);
+        }
+
+        .ph.active {
+        box-shadow: 0 0 20px 5px var(--accent-2);
+        transform: scale(1.1);
+        z-index: 10;
+        transition: transform 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+        }
+        .voto-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .voto-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .apodo-slice {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: 100% 100%;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); 
+        }
+
+        /* Estilos para el apodo delante de la ruleta */
+        #resultado-apodo-final {
+              position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 30; /* Colocar enfrente de la ruleta */
+        font-size: 3rem; /* ¡Aumentamos el tamaño! */
+        font-family: 'Dancing Script', cursive;
+        color: rgb(49, 163, 240); /* Cambiamos el color a blanco para mayor contraste */
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.8); /* Sombra más pronunciada para que se lea mejor */
+        transition: font-size 1s ease-in-out;
+    }
+     /* Agregamos una media query para ajustar la cuadrícula en móviles */
+    @media (max-width: 768px) {
+        .hero {
+            grid-template-columns: 1fr;
+        }
+        #viaje {
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+.car-animation {
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to right, transparent, #ccc 50%, transparent);
+    position: relative;
+}
+.car-animation img {
+    position: absolute;
+    width: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: moveCar 20s linear infinite;
+}
+@keyframes moveCar {
+    0% { left: -100px; }
+    100% { left: calc(100% + 100px); }
+}
+    }
+    </style>
+</head>
+
+<body>
+ <div id="lockscreen" style="
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    padding: 20px;
+">
+
+    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
+        <div style="
+            width: 80px;
+            height: 80px;
+            border: 4px solid var(--accent);
+            border-radius: 16px;
+            position: relative;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            animation: pulse-heart 1.5s infinite;
+        ">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="var(--accent)">
+                <path d="M12 17.27L10.55 16.14C7.4 13.45 6 11.54 6 9.5C6 7.5 7.5 6 9.5 6C10.74 6 11.91 6.81 12.44 8.01H11.56C12.09 6.81 13.26 6 14.5 6C16.5 6 18 7.5 18 9.5C18 11.54 16.6 13.45 13.45 16.14L12 17.27Z"/>
+            </svg>
+        </div>
+        
+    </div>
+
+    <div style="text-align: center; max-width: 300px;">
+        <h2 style="font-size: 26px; margin-bottom: 12px;">🔒 Sitio protegido por amor y magia ✨</h2>
+        <h2 style="font-size: 26px; margin-bottom: 12px;">❤️ Advertencia: ¡Contenido altamente meloso! ❤️</h2>
+        <p style="margin-bottom: 16px;">Ingresa la fecha especial para desbloquearlo ✨💖✨</p>
+
+        <input type="number" id="dia" placeholder="Día" min="1" max="31" style="padding:10px; width:80px; margin:4px; border-radius:6px; border:1px solid #ccc;">
+        <input type="number" id="mes" placeholder="Mes" min="1" max="12" style="padding:10px; width:80px; margin:4px; border-radius:6px; border:1px solid #ccc;">
+        <input type="number" id="anio" placeholder="Año" min="1900" max="2100" style="padding:10px; width:100px; margin:4px; border-radius:6px; border:1px solid #ccc;">
+        <br />
+
+        <button onclick="verificarFecha()" style="
+            margin-top: 16px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: white;
+            font-weight: bold;
+            border: none;
+            transition: 0.3s ease;
+        ">💘 Desbloquear</button>
+
+        <p id="error-msg" style="color: var(--accent); margin-top: 10px; display: none;">❌ Fecha incorrecta, intenta otra vez</p>
+    </div>
+</div>
+
+<style>
+@keyframes pulse-heart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+</style>
+
+<input id="toggle-dia" type="checkbox" hidden>
+
+<div class="hearts" aria-hidden="true">
+<script>
+const cont = document.currentScript.parentElement;
+for(let i=0;i<24;i++){
+    const d = document.createElement('div');
+    d.className='heart';
+    const left = Math.random()*100;
+    const delay = -Math.random()*12;
+    const scale = 0.8 + Math.random()*1.6;
+    d.style.left = left+'%';
+    d.style.animationDelay = delay+'s';
+    d.style.transform = `rotate(45deg) scale(${scale})`;
+    d.style.filter = `hue-rotate(${Math.random()*30-15}deg)`;
+    cont.appendChild(d);
+}
+</script>
+</div>
+
+<header>
+    <nav>
+        <strong style="font-family:'Dancing Script', cursive; font-size:26px; letter-spacing:.5px">Para Mi Amor <span style="color:var(--accent)">Mayra</span></strong>
+        <a href="#inicio">Inicio</a>
+        <a href="#carta">Carta</a>
+        <a href="#galeria">Galería</a>
+        <a href="#razones">Razones</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#canciones">Canciones</a>
+        <a href="#recuerdos">Recuerdos</a>
+        <a href="#votos">Votos</a>
+        <a href="#tiempo-juntos">Tiempo Juntos</a>
+        <a href="#apodos">Apodos</a>
+        <a href="#adivinanzas">Adivinanza</a>
+        <a href="#poemas">Poemas</a> 
+        <a href="#viaje">Viaje</a>
+        <a href="#caja-deseos">Caja de Deseos</a>
+        <a href="#volver-a-intentar">¿Lo Volvemos a Intentar?</a>
+        <a href="#frases-bonitas">Frases</a>
+        <label for="toggle-dia" title="Cambiar tema">🌗 Tema</label>
+    </nav>
+</header>
+
+<main>
+    <section id="inicio" class="hero animar-entrada">
+        <div>
+            <div class="tag">💌 Hecho con todo mi amor para usted</div>
+            <h1>Amor de mi vida <span style="color:var(--accent)">MAYRA</span> 💖✨</h1>
+            <p>
+                Te hice algo bonito, no porque sea perfecto, sino porque está hecho con todo el amor que tengo por ti. 
+                Cada palabra, cada detalle, lleva un pedacito de mi alma… 
+                No sé si esto será suficiente para mostrarte cuánto te amo, pero lo hice pensando en ti, llorando y sonriendo por tus bonitos recuerdos,
+                Eres mi pensamiento favorito, mi sonrisa más sincera, mi abrazo más esperado. Dicen que los detalles hablan más que mil palabras, así que ojalá esto te diga lo mucho que te amo, lo feliz que me haces y cuánto me importas
+                solo espero y que cada palabra te abrace como lo haría yo.
+            </p>
+            <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap;justify-content:center;">
+                <button class="btn" id="corazon-btn" style="background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:white; font-weight:700;">
+                    ❤️ ¡Haz clic aquí amor!
+                </button>
+            </div>
+            </div>
+        </div>
+        <div class="card" style="text-align:center">
+            <img src="Imagenes/7.jpeg" alt="Pareja feliz" style="width:100%; border-radius:14px; aspect-ratio:4/3; object-fit:cover" />
+            <p style="margin:10px 0 0; color:var(--muted)">“Tú y yo contra el mundo.”</p>
+        </div>
+    </section>
+
+    <section id="carta" class="hidden">
+        <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0">Carta para ti 💖</h2>
+        <div class="typewriter">
+            <p>
+
+Mi amor bonito, Me cuesta un monton encontrar las palabras para decirte lo que siento, pero sé que tengo que intentarlo.
+Desde que estamos así, mi vida está incompleta, le falta el color que tú le das a mis días.
+No hay un solo momento en el que no piense en ti, en tu risa, en tu mirada, en tu voz, en tu carita, en cada detalle que amo de tu forma de ser.
+Perdón si te he causado dolor, si no he estado a la altura de ti,te pido perdón con toda la sinceridad de mi corazón. 
+Estar lejos de ti me ha hecho ver que no quiero vivir mi vida, sin tu voz, sin tu cariño, sin tus mensajes, sin tus llamadas. 
+Tú eres mi hogar, mi paz, mi razón para ser una mejor persona. Recuerdo mis votos y las promesas que te hice, y quiero que sepas que sigo pensando en ellas.
+Quiero cumplirlas todas, contigo a mi lado.
+Cada segundo que no estás a mi lado es un recordatorio de lo vacío que es mi mundo sin ti.
+Tengo los ojos llenos de lágrimas mientras escribo esto. El silencio de estos días me está matando. Cada segundo que no estás a mi lado es un recordatorio de lo vacío que es mi mundo sin ti.
+Recuerdo todos los dias cuando hablabamos a cada ratito, cada minuto, en llamada. estábamos construyendo el recuerdo más hermoso de mi vida. Ahora, sin ti, cada amanecer me duele. 
+Cada risa que escucho me recuerda lo mucho que extraño la tuya, cada notificacion que llega en mi celular pienso que eres tu quien me manda mensajitos como lo hacias antes, a cada momento, cada ratito. (reviso de rapido mi celular y al ver mis notificaciones solo son mensajes de los juegos, mi familia o de la misma universidad, y me duele tanto que no seas tú quien me escriba, quien me mande un mensaje, que me diga "hola amor" o "buenos días mi amor","Vamos a jugar","llamada o llamada mientras jugamos?" como lo hacías antes, a cada momento, cada ratito).
+Por favor, tienes que entender que el peor castigo que puedo tener es vivir sin ti.
+No eres mi ex, eres el amor de mi vida que seguiré esperando hasta que quieras volver, quizas una noche de estas me extrañes tambien y regreses, eres ese amor que jámas podré decirle adiós
+Quiero volver a esos días, a amarnos otra vez, a luchar por lo que nos prometimos, te soy sincero nunca podre soltarte y nunca lo haré . mi corazón y yo aún te ama como no tienes idea , te ruego, por favor, que me des una señal. Solo una pequeña esperanza para saber que puedo luchar por ti, por nosotros y por lo que nos prometimos un montón, prometo cuidarte como lo he venido haciendo, fuiste, eres y seras mi prioridad ante todo, siempre te eleji a ti y siempre lo haré, no importa lo que pase, no importa lo que digan los demás, no importa lo que sientas o pienses, siempre te elegiré a ti, porque te amo con todo mi corazón y de la forma más pura y sincera.
+Eres mi todo, mi primer y único amor de verdad. No puedo ni quiero seguir mi camino si no es contigo.
+Lo volvemos a intentar cielo¿?, andale, que dices amor¿?
+Énamorate otra vez de mí, te volveré a conquistar como la primera vez te lo prometo.
+Yo te necesito, no me siento bien si ya no estás a mi lado, si lo intentamos otra haremos que funcione mucho mejor, te amo con todo mi corazon y de la forma más pura y sincera, eres mi todo, mi razón de ser, mi razón de vivir, mi razón de sonreír, mi razón de luchar, mi razón de amar.
+Lo intentamos otra vez amor¿?
+me respondes al whatsapp, me llamas, me mandas un mensaje, me dices que sí, que lo intentamos otra vez, que me amas como yo a ti, que quieres volver a ser mi novia, mi compañera de vida, mi amor eterno.
+Te amo con todo mi corazon y infinitamente.
+   </p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:16px; margin-top:18px">
+            <details>
+                <summary>🌟 Nuestros sueños</summary>
+                <ul style="margin:8px 0 0 18px; color:var(--muted)">
+                    <li>Vernos en persona y de ya estar juntos para toda la vida.</li>
+                    <li>Construir un hogar.</li>
+                    <li>Construir nuestra casita, lejos de todo mundo.</li>
+                </ul>
+            </details>
+            <details>
+                <summary>🫶 Cosas que amo de ti</summary>
+                <ul style="margin:8px 0 0 18px; color:var(--muted)">
+                    <li>Tus ojitos, tu carita hermosa.</li>
+                    <li>Tu forma honesta de ver el mundo.</li>
+                    <li>Tu paciencia, tu fuerza y tu ternura.</li>
+                    <li>Todo amo de ti.</li>
+                </ul>
+            </details>
+            <details>
+                <summary>📅 Fecha importante</summary>
+                <p style="color:var(--muted)">Nos hicimos novios el <strong>09/04/2023</strong> y desde entonces mi vida tiene sentido.</p>
+            </details>
+        </div>
+    </section>
+
+    <section id="galeria" class="hidden">
+        <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0">Mi galería 📸</h2>
+        <p style="color:var(--muted); margin-top:0">eres una niña hermosa, me encanta como eres...</p>
+        <button id="showPhotosBtn" class="btn" style="margin-bottom: 20px;">💘 Mostrar fotos </button>
+        <div class="grid gal">
+            <div class="ph"><img src="Imagenes/1.jpeg" alt="Foto 1"></div>
+            <div class="ph"><img src="Imagenes/2.jpeg" alt="Foto 2"></div>
+            <div class="ph"><img src="Imagenes/3.jpeg" alt="Foto 3"></div>
+            <div class="ph"><img src="Imagenes/4.jpeg" alt="Foto 4"></div>
+            <div class="ph"><img src="Imagenes/5.jpeg" alt="Foto 5"></div>
+            <div class="ph"><img src="Imagenes/6.jpeg" alt="Foto 6"></div>
+            <div class="ph"><img src="Imagenes/8.jpeg" alt="Foto 8"></div>
+            <div class="ph"><img src="Imagenes/9.jpeg" alt="Foto 9"></div>
+            <div class="ph"><img src="Imagenes/10.jpeg" alt="Foto 10"></div>
+        </div>
+    </section>
+
+    <section id="razones" class="hidden">
+        <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0">Razones por las que te amo ❤️</h2>
+        <div class="reasons">
+            <div class="flip"><div class="inner"><div class="front">1. Tus mensajes alegran mi día</div><div class="back">Siempre me hace feliz y me llena de energía</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">2. Tu ternura</div><div class="back">Cada gesto tuyo me enamora más</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">3. Tu forma de reír</div><div class="back">Es contagiosa y mágica, la amo</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">4. Tus besitos</div><div class="back">Me hacen sentir seguro y amado</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">5. Tu paciencia</div><div class="back">Siempre me entiendes y apoyas</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">6. Tu honestidad</div><div class="back">Me enseña a ser mejor persona</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">7. Tu inteligencia</div><div class="back">Siempre aprendo algo nuevo contigo</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">8. Tu ternura en los detalles</div><div class="back">Cada detalle cuenta y me hace sentir muy especial</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">9. Tu apoyo</div><div class="back">Nunca me dejas solo y no creo que seas capaz de dejarme solo</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">10. Eres mi todo</div><div class="back">No imagino mi vida sin ti</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">11. Linda persona</div><div class="back">Eres un alma pura y noble</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">12. Tus lindos ojitos </div><div class="back">Desde el primer dia que los vi, me ecantan mucho más</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">13. Tu forma de mirar</div><div class="back">Me pierdo en tus ojos y me encuentro en tu mirada</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">14. Tu voz</div><div class="back">Escucharte es mi parte favorita del día y de todos los dias</div></div></div>
+            <div class="flip"><div class="inner"><div class="front">15. Tu personalidad</div><div class="back">Me inspiras a ser una mejor persona</div></div></div>
+        </div>
+    </section>
+
+    <section id="quiz" class="hidden">
+        <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0">Quiz para ti 📝</h2>
+        <div class="quiz">
+            <div class="q">
+                <h4>¿Cuál es mi color favorito?</h4>
+                <input type="radio" id="q1a" name="q1" class="wrong"><label for="q1a">Verde</label>
+                <input type="radio" id="q1b" name="q1" class="correct"><label for="q1b">Rojo</label>
+                <div class="ok">✅ Correcto</div>
+                <div class="no">❌ Intenta otra vez</div>
+            </div>
+            <div class="q">
+                <h4>¿Cuál es nuestra fecha especial?</h4>
+                <input type="radio" id="q2a" name="q2" class="correct"><label for="q2a">09/04/2023</label>
+                <input type="radio" id="q2b" name="q2" class="wrong"><label for="q2b">14/02/2023</label>
+                <div class="ok">✅ Correcto</div>
+                <div class="no">❌ Intenta otra vez</div>
+            </div>
+            <div class="q">
+                <h4>¿Quien va a dormir de lado de la pared ya que estemos juntos?</h4>
+                <input type="radio" id="q3a" name="q3" class="correct"><label for="q3a">Usted (Mayra)</label>
+                <input type="radio" id="q3b" name="q3" class="wrong"><label for="q3b">Yo (Edwin)</label>
+                <div class="ok">✅ Correcto</div>
+                <div class="no">❌ Intenta otra vez</div>
+            </div>
+            <div class="q">
+                <h4>¿Despues de comer, quien sigue teniendo mas hambre?</h4>
+                <input type="radio" id="q4a" name="q4" class="wrong"><label for="q4a">Yo (Edwin)</label>
+                <input type="radio" id="q4b" name="q4" class="correct"><label for="q4b">Usted (Mayra)</label>
+                <div class="ok">✅ Correcto</div>
+                <div class="no">❌ Intenta otra vez</div>
+            </div>
+            <div class="q">
+                <h4>¿Quién es el más romántico?</h4>
+                <input type="radio" id="q5a" name="q5" class="correct"><label for="q5a">Yo (Edwin)</label>
+                 <input type="radio" id="q5b" name="q5" class="correct"><label for="q5b">Ambos</label>
+                <input type="radio" id="q5b" name="q5" class="wrong"><label for="q5b">Usted (Mayra)</label>
+                <div class="ok">✅ Correcto</div>
+                <div class="no">❌ Intenta otra vez</div>
+            </div>
+            <div class="q">
+                <h4>¿Quién es el más lind@?</h4>
+                <input type="radio" id="q6a" name="q6" class="wrong"><label for="q6a">Yo (Edwin)</label>
+                <input type="radio" id="q6b" name="q6" class="correct"><label for="q6b">Usted (Mayra)</label>
+                 <input type="radio" id="q6b" name="q6" class="correct"><label for="q6b">Ambos</label>
+                <div class="ok">✅ Correcto</div>
+                <div class="no">❌ Intenta otra vez</div>
+            </div>
+            <div class="q">
+            <h4>¿Cuál es mi canción favorita que escuchamos juntos?</h4>
+            <input type="radio" id="q7a" name="q7" class="wrong"><label for="q7a">Canción triste</label>
+            <input type="radio" id="q7b" name="q7" class="correct"><label for="q7b">Nuestra canción romántica</label>
+            <div class="ok">✅ Correcto</div>
+            <div class="no">❌ Intenta otra vez</div>
+        </div>
+
+            <div class="q">
+                <h4>¿Qué actividad disfruto más contigo?</h4>
+                <input type="radio" id="q8a" name="q8" class="correct"><label for="q8a">Jugar</label>
+                 <input type="radio" id="q8a" name="q8" class="correct"><label for="q8a">Llamada</label>
+                <input type="radio" id="q8a" name="q8" class="correct"><label for="q8a">Hablar por mensajes</label>
+                <input type="radio" id="q8b" name="q8" class="wrong"><label for="q8b">Pelear</label>
+                <div class="ok">✅ Correcto</div>
+                <div class="no">❌ Intenta otra vez</div>
+            </div>
+
+            <div class="q">
+                <h4>¿Cuál es mi postre favorito?</h4>
+                <input type="radio" id="q9a" name="q9" class="wrong"><label for="q9a">Helado de vainilla</label>
+                <input type="radio" id="q9b" name="q9" class="correct"><label for="q9b">Helado de Chocolate</label>
+                <input type="radio" id="q9b" name="q9" class="correct"><label for="q9b">Usted (Mayra)</label>
+                <div class="ok">✅ Correcto</div>
+                <div class="no">❌ Intenta otra vez</div>
+            </div>
+
+            <div class="q">
+                <h4>¿Qué me hace reír más?</h4>
+                <input type="radio" id="q10a" name="q10" class="wrong"><label for="q10a">Su forma de ser</label>
+                <input type="radio" id="q10b" name="q10" class="correct"><label for="q10b">Sus mensajitos de sus ocurrencias</label>
+                <div class="ok">✅ Correcto</div>
+                <div class="no">❌ Intenta otra vez</div>
+            </div>
+
+            <div class="q">
+                <h4>¿Qué regalo me gustaría recibir más?</h4>
+                <input type="radio" id="q11a" name="q11" class="wrong"><label for="q11a">Ropa</label>
+                <input type="radio" id="q11b" name="q11" class="correct"><label for="q11b">Una carta o detalle romántico</label>
+                <input type="radio" id="q11b" name="q11" class="correct"><label for="q11b">Besitos suyos por audio</label>
+                <div class="ok">✅ Correcto</div>
+                <div class="no">❌ Intenta otra vez</div>
+            </div>
+        </div>
+    </section>
+    <section id="caja-deseos" class="hidden">
+    <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0; text-align:center;">
+        📦 Nuestra Caja de Deseos
+    </h2>
+    <p style="color:var(--muted); margin-top:0; text-align:center;">
+        Haz clic en los botones amor.
+    </p>
+
+    <div class="card" style="margin: 20px auto; max-width: 600px; padding: 20px; text-align: center;">
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            <button class="btn btn-deseo" onclick="mostrarMensaje('mensaje1')" style="background-color: var(--accent); animation: pulse 2s infinite;">
+                Abrir un Recuerdo ✨
+            </button>
+            <button class="btn btn-deseo" onclick="mostrarMensaje('mensaje2')" style="background-color: #5d5dff;">
+                Un Deseo para el Futuro 🌠
+            </button>
+            <button class="btn btn-deseo" onclick="mostrarAnimacionCorazones()" style="background-color: #ff8fab;">
+                Presiona aqui amor ❤️
+            </button>
+        </div>
+        
+        <div id="mensaje-contenedor" style="margin-top: 25px; min-height: 100px;">
+            <p id="mensaje-texto" style="font-size: 1.2rem; font-style: italic; color: var(--text); opacity: 0; transform: scale(0.9); transition: all 0.5s ease-out;"></p>
+        </div>
+    </div>
+</section>
+<section id="volver-a-intentar" class="hidden">
+    <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0; text-align:center;">
+        ¿Lo Volvemos a Intentar?
+    </h2>
+    <p style="color:var(--muted); margin-top:0; text-align:center;">
+        He creado este lugar para ti, para decirte de nuevo lo mucho que te amo y lo feliz que me haces cuando estás conmigo, eres mi primer, ultimo y unico amor.
+        Toca el botón que sientas en tu corazón.
+    </p>
+
+    <div class="card" style="margin: 20px auto; max-width: 600px; padding: 20px; text-align: center;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
+            <button class="btn btn-respuesta" onclick="respuestaSi()" style="background-color: var(--accent); animation: pulse 2s infinite;">
+                ¡Sí! ¡Claro que sí! ❤️
+            </button>
+            <button class="btn btn-respuesta" onclick="respuestaNo()" style="background-color: #6c757d;">
+                ¡Definitivamente no!
+            </button>
+            <button class="btn btn-respuesta" onclick="respuestaSi()" style="background-color: #5d5dff;">
+                ¡Un gran Sí!
+            </button>
+            <button class="btn btn-respuesta" onclick="respuestaSi()" style="background-color: #ffd700;">
+                ¡Por supuesto!
+            </button>
+        </div>
+        
+        <div id="respuesta-contenedor" style="margin-top: 25px; min-height: 100px; text-align: center;">
+            <p id="respuesta-texto" style="font-size: 1.2rem; font-style: italic; color: var(--text); opacity: 0; transform: scale(0.9); transition: all 0.5s ease-out;"></p>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Estilos del botón pulsante */
+    @keyframes pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 77, 109, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+    }
+</style>
+<script>
+    
+</script>
+
+<style>
+    /* Estilos y animaciones para los corazones flotantes */
+    .corazon-flotante {
+        position: fixed;
+        color: var(--accent);
+        font-size: 24px;
+        z-index: 1000;
+        animation: flotar 3s ease-in forwards;
+        pointer-events: none;
+    }
+
+    @keyframes flotar {
+        from {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-200vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+
+<script>
+    const mensajes = {
+        mensaje1: "Te recuerdo el primer día que nos conocimos, supe que tu sonrisa, tu voz, tus mensajes sería mi lugar favorito en el mundo.",
+        mensaje2: "Mi mayor deseo es despertar cada mañana junto a usted, abrazarte, besarte cada momento,y cumplir muchos planes que tengo desde que nos hicimos novios, claro tu eres lo primordial de mis planes."
+    };
+
+    function mostrarMensaje(idMensaje) {
+        const mensajeTexto = document.getElementById('mensaje-texto');
+        
+        mensajeTexto.style.opacity = '0';
+        mensajeTexto.style.transform = 'scale(0.9)';
+
+        setTimeout(() => {
+            mensajeTexto.textContent = mensajes[idMensaje];
+            
+            mensajeTexto.style.opacity = '1';
+            mensajeTexto.style.transform = 'scale(1)';
+
+            crearChispas();
+        }, 500);
+    }
+    
+    function crearChispas() {
+        // ... (código de chispas, no es necesario cambiarlo)
+    }
+
+    function mostrarAnimacionCorazones() {
+        const mensajeTexto = document.getElementById('mensaje-texto');
+        mensajeTexto.textContent = "Eres y siempre serás mi amor eterno. 💖";
+        mensajeTexto.style.opacity = '1';
+        mensajeTexto.style.transform = 'scale(1)';
+
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                const corazon = document.createElement('div');
+                corazon.classList.add('corazon-flotante');
+                corazon.textContent = '💖🥰​💗 Mayra mi amor​';
+                corazon.style.left = `${Math.random() * 100}vw`;
+                corazon.style.bottom = `${Math.random() * 5 + 5}vh`;
+                corazon.style.animationDuration = `${Math.random() * 2 + 3}s`;
+                document.body.appendChild(corazon);
+
+                corazon.addEventListener('animationend', () => {
+                    corazon.remove();
+                });
+            }, i * 100); // Lanzar un corazón cada 100ms
+        }
+    }
+</script>
+<section id="canciones" class="hidden">
+    <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0">
+        Nuestras Canciones 🎶
+    </h2>
+    <p style="color:var(--muted); margin-top:0">
+        Haz clic en los botones para escuchar nuestras canciones.
+    </p>
+    <div style="display:flex; flex-direction:column; gap:16px; align-items:flex-start">
+        <a href="https://www.youtube.com/shorts/v6o4PxF-GoA" target="_blank" class="youtube-btn">
+            Disfruto - Carla Morrison
+        </a>
+        <a href="https://www.youtube.com/shorts/rsmg5ZAlShU" target="_blank" class="youtube-btn">
+            imperfect for you - Ariana Grande
+        </a>
+         <a href="https://www.youtube.com/shorts/CTS3Ko0Trhg" target="_blank" class="youtube-btn">
+            yellow coldplay 
+        </a>
+        <a href="https://www.youtube.com/shorts/RiXUdR9YLAY" target="_blank" class="youtube-btn">
+            Perfect - Ed Sheeran 
+        </a>
+        <a href="https://www.youtube.com/shorts/9TDDDH6wGuA" target="_blank" class="youtube-btn">
+            Niña bonita
+        </a>
+
+    </div>
+</section>
+
+  </div>
+</section>
+    <section id="recuerdos" class="hidden">
+        <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0">Recuerdos 📅</h2>
+        <div class="timeline">
+            <div> - Nos conocimos por un jueguito - 💖</div>
+            <div>09/04/2023 - Nos hicimos novios 💖</div>
+            <div>Nuestras llamadas</div>
+            <div>Nuestros audios juntos</div>
+            <div>Ftos nuestras jasjas</div>
+            <div>Promesas juntos</div>
+            <div>Seguiremos haciendo muchas cosas mas pero juntos hasta el momento que nos toque vernos en persona(Ya prontito)♾️</div>
+        </div>
+        <div class="frase" id="frase"></div>
+    </section>
+<section id="frases-bonitas" class="hidden">
+        <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0; text-align:center;"> ✨ Frases Bonitas ✨ </h2>
+        <p style="color:var(--muted); margin-top:0; text-align:center;"> Haz clic en el botón para leer una frase especial. </p>
+        <div class="card" style="margin: 20px auto; max-width: 600px; padding: 20px; text-align: center;">
+            <button id="btn-frase" class="btn" style="background-color: var(--accent); animation: pulse 2s infinite; margin-bottom: 20px;">
+                💖 ¡Descubrir Frase! 💖
+            </button>
+            <p id="texto-frase" style="font-size: 1.2rem; font-style: italic; color: var(--text); min-height: 80px;"></p>
+        </div>
+    </section>
+   <section id="votos" class="hidden">
+        <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0">Mis Votos para Ti ✨</h2>
+        <div id="votos-container">
+            <p id="voto-1" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Prometo amarte sin medida, en tus días buenos y en tus días menos buenos. 
+            </p>
+            <p id="voto-2" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Prometo ser tu hombro para llorar y tu razón para sonreír. 
+            </p>
+            <p id="voto-3" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Prometo crecer a tu lado, aprender de tus errores y celebrar tus éxitos. 
+            </p>
+            <p id="voto-4" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Eres el amor de mi vida, y prometo elegirte una y otra vez, cada día que pase.
+            </p>
+            <p id="voto-5" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Prometo ser tu refugio, tu paz y tu alegría, siempre que me necesites.
+            </p>
+            <p id="voto-6" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Prometo que nunca te dejaré sola, siempre estaré aquí para ti, en cada paso del camino.
+            </p>
+            <p id="voto-7" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Prometo que cada día contigo será una nueva aventura, llena de amor y risas.
+            </p>
+            <p id="voto-8" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Prometo que siempre seré tu apoyo, tu confidente y tu mejor amigo.
+            </p>
+            <p id="voto-9" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Te prometi muchas cosas y las estoy cumpliendo.
+            <p id="voto-10" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Ahora sus votos que me dijo "Prometo estar contigo para toda mi vida".
+            </p>
+            <p id="voto-11" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Siempre seras mi unico niño y solo tendre ojitos para ti.
+            </p>
+            <p id="voto-12" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Prometo que siempre estare contigo en las buenas, malas y peores.
+            </p>
+            <p id="voto-13" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Nunca te ire a cambiar por alguien mas, siempre seras tu.
+            </p>
+            <p id="voto-14" class="voto-item hidden" style="font-size:20px; font-style:italic; text-align:center; color:var(--muted);">
+                Contigo me siento muy feliz.
+        </div>
+        <div style="text-align:center; margin-top:20px;">
+            <button onclick="revelarSiguienteVoto()" class="btn">Mostrar Siguiente Voto ❤️</button>
+        </div>
+        <p style="margin-top:20px; font-style:italic; text-align:center; color:var(--muted)">"Tú no eres la mitad, eres mi todo."</p>
+   <script>let votoIndex = 1;
+    function revelarSiguienteVoto() {
+        const voto = document.getElementById(`voto-${votoIndex}`);
+        if (voto) {
+            voto.classList.remove('hidden');
+            setTimeout(() => {
+                voto.classList.add('visible');
+            }, 50);
+            votoIndex++;
+        }
+    }</script>
+    </section>
+<section id="tiempo-juntos" class="hidden" style="text-align: center; padding: 20px;">
+    <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0;">💖 Nuestro Tiempo Juntos 💖</h2>
+    <p style="color:var(--muted); margin-bottom: 20px;">Cada segundo a tu lado es mi recuerdo favorito.</p>
+    <div class="card" style="
+        padding: 40px 20px;
+        max-width: 650px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        position: relative;
+    ">
+        <div style="
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--accent) 5%, transparent);
+            opacity: 0.1;
+            border-radius: 20px;
+            pointer-events: none;
+        "></div>
+        <div style="
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+        ">
+            <div style="text-align: center;">
+                <h3 id="años" style="font-size: 3rem; font-weight: 800; color: var(--accent); margin: 0;"></h3>
+                <p style="margin: 0; color: var(--muted); font-size: 1rem;">Años</p>
+            </div>
+            <div style="text-align: center;">
+                <h3 id="meses" style="font-size: 3rem; font-weight: 800; color: var(--accent); margin: 0;"></h3>
+                <p style="margin: 0; color: var(--muted); font-size: 1rem;">Meses</p>
+            </div>
+            <div style="text-align: center;">
+                <h3 id="dias" style="font-size: 3rem; font-weight: 800; color: var(--accent); margin: 0;"></h3>
+                <p style="margin: 0; color: var(--muted); font-size: 1rem;">Días</p>
+            </div>
+            <div style="text-align: center;">
+                <h3 id="horas" style="font-size: 3rem; font-weight: 800; color: var(--accent); margin: 0;"></h3>
+                <p style="margin: 0; color: var(--muted); font-size: 1rem;">Horas</p>
+            </div>
+            <div style="text-align: center;">
+                <h3 id="minutos" style="font-size: 3rem; font-weight: 800; color: var(--accent); margin: 0;"></h3>
+                <p style="margin: 0; color: var(--muted); font-size: 1rem;">Minutos</p>
+            </div>
+            <div style="text-align: center;">
+                <h3 id="segundos" style="font-size: 3rem; font-weight: 800; color: var(--accent); margin: 0;"></h3>
+                <p style="margin: 0; color: var(--muted); font-size: 1rem;">Segundos</p>
+            </div>
+        </div>
+        <p style="font-style: italic; color: var(--text); margin-top: 20px; font-size: 1.1rem;">
+            "El mejor amor es el que te hace una mejor persona."
+        </p>
+    </div>
+</section>
+
+<script>
+    const fechaInicio = new Date(2023, 3, 9); // Meses son 0-11, así que 3 es abril
+
+    function actualizarContador() {
+        const ahora = new Date();
+        
+        let años = ahora.getFullYear() - fechaInicio.getFullYear();
+        let meses = ahora.getMonth() - fechaInicio.getMonth();
+        let dias = ahora.getDate() - fechaInicio.getDate();
+        
+        if (dias < 0) {
+            meses--;
+            const diasMesAnterior = new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate();
+            dias += diasMesAnterior;
+        }
+
+        if (meses < 0) {
+            años--;
+            meses += 12;
+        }
+
+        const diferenciaTotal = ahora - fechaInicio;
+        const segundosTotales = Math.floor(diferenciaTotal / 1000);
+        const segundos = segundosTotales % 60;
+        const minutos = Math.floor(segundosTotales / 60) % 60;
+        const horas = Math.floor(segundosTotales / 3600) % 24;
+
+        document.getElementById('años').textContent = años;
+        document.getElementById('meses').textContent = meses;
+        document.getElementById('dias').textContent = dias;
+        document.getElementById('horas').textContent = horas.toString().padStart(2, '0');
+        document.getElementById('minutos').textContent = minutos.toString().padStart(2, '0');
+        document.getElementById('segundos').textContent = segundos.toString().padStart(2, '0');
+    }
+
+    setInterval(actualizarContador, 1000);
+    actualizarContador();
+</script>
+
+</script>
+<section id="viaje" class="hidden">
+  <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0; text-align:center;">Nuestra distancia</h2>
+  <p style="color:var(--muted); margin-top:0; text-align:center;">
+    No importa la distancia, nuestro amor no tiene limites.
+  </p>
+  <div class="distancia-simbolica">
+    <img src="Imagenes/MAPA.png" alt="Mapa de distancia" style="width: 100%; max-width: 500px; height: auto; border-radius: 8px; box-shadow: 2px 2px 5px rgba(0,0,0,0.3);">
+    <p style="font-size:20px; font-weight:bold; color:var(--text); margin:0;">3,043 km</p>
+    <p style="font-size:18px; color:var(--muted); margin:5px 0 0;">Una gran distancia que no importa, juntos lo vamos a superar</p>
+  </div>
+</section>
+
+<section id="apodos" class="hidden">
+  <h2 style="font-family:'Dancing Script', cursive; font-size:56px; text-align:center;">🐻 Nuestra Ruleta de Apodos 💘</h2>
+  <div style="text-align:center; margin-top:20px; position:relative; width:250px; height:250px; margin:auto;">
+    <div id="ruleta-apodos" style="width:100%; height:100%; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent-2)); position:relative; transition:transform 4s cubic-bezier(0.25, 0.1, 0.25, 1.0); overflow:hidden; border:5px solid var(--card);">
+    </div>
+    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:0; height:0; border-left:15px solid transparent; border-right:15px solid transparent; border-top:25px solid white; z-index:20;"></div>
+    <button onclick="girarRuleta()" class="btn" style="margin-top:20px;">Girar la Ruleta ✨</button>
+  </div>
+  <div id="resultado-apodo-final"></div>
+
+  <script>
+    const apodos = [
+        "Chulo",
+        "Guapo/a",
+        "Cielito",
+        "Mi amor",
+        "Mi princesa",
+        "Amor de mi vida",
+        "Taquito de adobada",
+        "Precioso",
+        "Mi vida",
+        "Mi Solecito",
+        "Mi Flaca",
+        "Flaca hermosa",
+        "Nena",
+        "Princesa hermosa",
+    ];
+
+    const ruleta = document.getElementById('ruleta-apodos');
+    const resultadoApodoFinal = document.getElementById('resultado-apodo-final');
+    const totalApodos = apodos.length;
+    const anguloPorApodo = 360 / totalApodos;
+
+    function crearRuleta() {
+        apodos.forEach((apodo, index) => {
+            const slice = document.createElement('div');
+            slice.className = 'apodo-slice';
+            const anguloInicio = index * anguloPorApodo;
+            
+            // Colores alternos para las rodajas
+            const color = index % 2 === 0 ? 'rgba(255, 77, 109, 0.8)' : 'rgba(255, 143, 171, 0.8)';
+
+            slice.style.background = color;
+            slice.style.transform = `rotate(${anguloInicio}deg) skewY(${90 - anguloPorApodo}deg)`;
+            slice.style.clipPath = `polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)`;
+            slice.style.top = '0';
+            slice.style.left = '50%';
+            
+            ruleta.appendChild(slice);
+        });
+    }
+
+    function girarRuleta() {
+        const boton = document.querySelector('#apodos .btn');
+        boton.disabled = true;
+        resultadoApodoFinal.textContent = ''; // Limpiar el resultado anterior
+        
+        const indiceGanador = Math.floor(Math.random() * totalApodos);
+        const rotacion = 3600 + (360 - (indiceGanador * anguloPorApodo + anguloPorApodo / 2));
+        
+        ruleta.style.transition = 'transform 4s cubic-bezier(0.25, 0.1, 0.25, 1.0)';
+        ruleta.style.transform = `rotate(${rotacion}deg)`;
+        
+        setTimeout(() => {
+            // Se muestra el apodo en el nuevo div debajo de la ruleta
+            resultadoApodoFinal.textContent = ` ${apodos[indiceGanador]}`;
+            boton.disabled = false;
+            ruleta.style.transition = 'none';
+            ruleta.style.transform = `rotate(${rotacion % 360}deg)`;
+        }, 4000);
+    }
+
+    document.addEventListener('DOMContentLoaded', crearRuleta);
+  </script>
+</section>
+
+<section id="adivinanzas" class="hidden">
+  <h2 style="font-family:'Dancing Script', cursive; font-size:56px; text-align:center;">💘 Adivina, Amor 🔥</h2>
+
+  <div class="q">
+    <h4>¿Qué se da sin pedir, se siente sin tocar y aún a distancia te puede hacer sonreír? 😊</h4>
+    <input type="radio" id="r1a" name="r1" class="wrong"><label for="r1a">Un meme</label>
+    <input type="radio" id="r1b" name="r1" class="correct"><label for="r1b">Un “te amo” sincero ❤️</label>
+    <div class="ok">✅ ¡Exacto! No importa la distancia, el amor es fuerte y no hay nada mas que un amor sincero 😍</div>
+    <div class="no">❌ Esa también saca sonrisas, pero el corazón quiere más 💌</div>
+  </div>
+
+  <div class="q">
+  <h4>Va y viene, no se detiene. Pero contigo, cada segundo se vuelve especial. ¿Qué es? ⏳</h4>
+  <input type="radio" id="r8a" name="r8" class="wrong"><label for="r8a">El reloj</label>
+  <input type="radio" id="r8b" name="r8" class="correct"><label for="r8b">El tiempo contigo 🕰️❤️</label>
+  <div class="ok">✅ ¡Porque hasta en la distancia, el tiempo contigo vale oro! 💖</div>
+  <div class="no">❌ El reloj mide... pero el amor da valor 😌</div>
+</div>
+
+<div class="q">
+  <h4>No es un regalo, pero llega envuelto. No tiene moño, pero da emoción. ¿Qué es? 🎁</h4>
+  <input type="radio" id="r9a" name="r9" class="wrong"><label for="r9a">Una sorpresa</label>
+  <input type="radio" id="r9b" name="r9" class="correct"><label for="r9b">Un mensaje tuyo 💬❤️</label>
+  <div class="ok">✅ ¡Tus mensajes son mi regalo favorito cada día! 💝</div>
+  <div class="no">❌ Esa también me gusta… pero tú sabes cuál espero siempre 😉</div>
+</div>
+
+
+  <div class="q">
+    <h4>Te lo imaginas, te calienta, y aunque no está aquí... sabes que es tuyo. ¿Qué es? 🔥</h4>
+    <input type="radio" id="r3a" name="r3" class="wrong"><label for="r3a">El WiFi</label>
+    <input type="radio" id="r3b" name="r3" class="correct"><label for="r3b">Mi cuerpo esperándote 😈</label>
+    <div class="ok">✅ Sí… y te lo tengo reservado solo a ti, y solo tuyo 🥵</div>
+    <div class="no">❌ El WiFi ayuda, pero no provoca lo mismo 😏</div>
+  </div>
+
+  <div class="q">
+    <h4>Estamos lejos pero te siento cerca, hablamos sin hablar, nos tocamos sin tocarnos. ¿Qué es? 💫</h4>
+    <input type="radio" id="r4a" name="r4" class="wrong"><label for="r4a">Un sueño</label>
+    <input type="radio" id="r4b" name="r4" class="correct"><label for="r4b">Nuestro amor a distancia 💖</label>
+    <div class="ok">✅ Amor sin fronteras, así somos solo tú y yo 🌍💑</div>
+    <div class="no">❌ Eso también, pero no late tan fuerte como lo nuestro 💘</div>
+  </div>
+
+  <div class="q">
+  <h4>Brilla sin ser estrella, acompaña sin estar, y aunque esté lejos, te hace soñar. ¿Qué es? 🌙</h4>
+  <input type="radio" id="r7a" name="r7" class="wrong"><label for="r7a">La luna</label>
+  <input type="radio" id="r7b" name="r7" class="correct"><label for="r7b">Mi amor por ti 💘</label>
+  <div class="ok">✅ ¡Siempre te acompaña, incluso cuando no me ves! 🌌</div>
+  <div class="no">❌ La luna es hermosa… pero no tanto como mi amor por ti, ademas tu eres mas hermosa que la Luna 😍</div>
+</div>
+</section>
+<section id="poemas" class="hidden">
+    <h2 style="font-family:'Dancing Script', cursive; font-size:56px; margin:0 0 12px 0; text-align:center;">Poemas para ti 💌</h2>
+    <p style="color:var(--muted); margin-top:0; text-align:center;">
+        Selecciona un tipo de poema para sorprenderte.
+    </p>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:24px;">
+        <button class="btn" onclick="mostrarPoema('romantico')">Románticos</button>
+        <button class="btn" onclick="mostrarPoema('picante')">Picantes</button>
+        <button class="btn" onclick="mostrarPoema('hot')">Para ti cielo</button>
+        <button class="btn" onclick="mostrarPoema('cortos')">Cortos</button>
+    </div>
+    <div id="contenedor-poema" class="card" style="min-height:200px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+        <p id="poema-texto" style="font-family:'Dancing Script', cursive; font-size:2rem; text-align:center; margin:0;"></p>
+        <p id="poema-autor" style="margin-top:10px; color:var(--muted); font-style:italic;"></p>
+    </div>
+</section>
+
+</main>
+
+</section>
+</main>
+<footer>
+    ❤️ Hecho con todo mi amor para usted
+</footer>
+
+<script>
+    // Frases aleatorias
+    const frases = [
+        "Eres mi razón de sonreír todos los días 😘",
+        "Cada momento contigo es mágico 💫",
+        "Mi corazón late más fuerte por ti ❤️",
+        "Eres mi sueño hecho realidad 🌸",
+        "Contigo todo es mejor 🌈",
+        "No puedo esperar a construir un futuro juntos 🏡",
+        "Tu voz es mi canción favorita 🎶",
+        "Mi lugar favorito en el mundo es a tu lado 🌎",
+        "Gracias por ser mi paz en el caos 🙏"
+    ];
+    const fraseEl = document.getElementById('frase');
+    function nuevaFrase(){
+        fraseEl.textContent = frases[Math.floor(Math.random()*frases.length)];
+    }
+    nuevaFrase();
+    setInterval(nuevaFrase, 8000);
+
+    // Mostrar/Ocultar secciones con animación
+    const secciones = document.querySelectorAll('main section');
+    const links = document.querySelectorAll('nav a');
+    links.forEach(a=>{
+        a.addEventListener('click', e=>{
+            e.preventDefault();
+            const target = document.querySelector(a.getAttribute('href'));
+            
+            // Oculta todas las secciones
+            secciones.forEach(s=>s.classList.add('hidden', 'animar-entrada'));
+            
+            // Elimina la clase de animación de la sección actual antes de mostrarla para reiniciar la animación
+            target.classList.remove('animar-entrada');
+            
+            // Forzar un "reflow" para que la animación se aplique de nuevo
+            void target.offsetWidth;
+
+            // Muestra la sección y le añade la clase de animación
+            target.classList.remove('hidden');
+            target.classList.add('animar-entrada');
+            
+            window.scrollTo({top:0, behavior:'smooth'});
+        });
+    });
+
+    // Nueva función para el botón de corazones
+    const corazonBtn = document.getElementById('corazon-btn');
+    corazonBtn.addEventListener('click', () => {
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('flying-heart');
+            heart.textContent = '❤️💐🌹';
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.top = `${Math.random() * 100}vh`;
+            heart.style.animationDelay = `${Math.random() * 0.5}s`;
+            document.body.appendChild(heart);
+
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+        }
+    });
+
+    // Nueva función para el botón de la galería
+    const showPhotosBtn = document.getElementById('showPhotosBtn');
+    let slideInterval;
+    showPhotosBtn.addEventListener('click', () => {
+        const photos = document.querySelectorAll('#galeria .ph');
+        photos.forEach((photo, index) => {
+            setTimeout(() => {
+                photo.classList.add('animate-in');
+            }, index * 200);
+        });
+
+        // Iniciar el pase de diapositivas
+        let currentPhotoIndex = 0;
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => {
+            photos.forEach(p => p.classList.remove('active'));
+            photos[currentPhotoIndex].classList.add('active');
+            currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+        }, 3000); // Cambia cada 3 segundos
+    });
+</script>
+<script>
+function verificarFecha() {
+    const dia = document.getElementById('dia').value.trim();
+    const mes = document.getElementById('mes').value.trim();
+    const anio = document.getElementById('anio').value.trim();
+
+    //   fecha especial
+    const diaCorrecto = "9";
+    const mesCorrecto = "4";
+    const anioCorrecto = "2023";
+
+    if (dia === diaCorrecto && mes === mesCorrecto && anio === anioCorrecto) {
+        document.getElementById('lockscreen').style.display = 'none';
+    } else {
+        document.getElementById('error-msg').style.display = 'block';
+    }
+}
+</script>
+<script>
+  const poemas = {
+    romantico: [
+             {
+            texto: "No sé qué brilla más,si el sol en la mañana,o tus ojos cuando ríessin saber que me matas.",
+            autor: "Tu futuro esposo"
+             },
+        {            
+            texto: "Si me miras así de nuevo,voy a tener que confesarteque cada vez que lo haces...se me olvida cómo hablarte.",
+            autor: "Tu eterno enamorado"                            
+        },
+        {
+            texto: "Tienes algo en la mirada, no sé si es magia o luz del día, pero desde que me viste... me hechizaste la alegría.",
+            autor: "Tu niño"
+        },
+        {
+            texto: "No necesito la luna,ni estrellas ni canción.Con que me mires dos veces...ya pierdo la razón.",
+            autor: "Tu papacito jaja"
+        },
+        {
+            texto: "Tu voz tiene algo extraño,como un susurro de miel…cada vez que me hablas,me derrites sin querer.",
+            autor: "El amor de tu vida"
+        },
+        {
+            texto: "No te busqué… y te encontré.Ahora no sé qué hacer,porque sin quererlo mucho,me volví fan de tu ser.",
+            autor: "Te amo con todo mi corazón"
+        }
+
+        
+        
+    ],
+    picante: [
+        {
+            texto: "Tu boca tiene promesasque mi piel quiere firmar.No digas nada… mejor ven y hazme temblar.",
+            autor: "Con todo respeto mi amor"
+        },
+        {
+            texto: "Tú y yo, sin testigos, sin reloj, sin condición… solo tu aliento y el mío jugando a perder el control.",
+            autor: "jasjaj, preciosaaaaaa"
+        },
+        {
+            texto: "No me mires así,que me conoces el punto…y sabes muy bien cómo hacerlo profundo.",
+            autor: "Perdonameeeee amor jasjajs"
+        },
+        {
+            texto: "No eres fuego…pero ardes tan bonito, que me dan ganas de quemarme contigo.",
+            autor: "Con todo respeto nena jsja"
+        },
+        {
+            texto: "En el silencio de la noche, mi mente se llena de tu silueta, de tus risas y del calor de tu cuerpo cerca del mío. No puedo esperar para tenerte conmigo.",
+            autor: "Con todo respeto princesa"
+        },
+        {
+            texto: "Imagínate en silencio,yo tan cerca que no hablo.Tus suspiros me lo cuentan todo lo que estás pensando.",
+            autor: "Con todo respeto mi amor por esos poemas jasajsj"
+        }
+    ],
+    hot: [
+         {
+            texto: "Si el destino me diera a elegir de nuevo… volvería a encontrarte, solo para enamorarme de ti otra vez.",
+            autor: "Eres mi todo"
+        },
+        {
+            texto: "Si el amor tuviera forma, llevaría tu mirada. Y si tuviera un nombre, llevaría tu alma.",
+            autor: "Mi vida entera"
+        },
+        {
+            texto: "No sé cuántas vidas me faltan, ni cuántas veces renaceré… pero en cada una de ellas, te volveré a escoger.",
+            autor: "Cielito hermoso"
+        },
+        {
+            texto: "Si algún día dudas de lo que siento,lee el silencio entre mis palabras,el temblor en mis dedos,o el suspiro que te escapa.",
+            autor: "Amo todo de ti"
+        },
+        {
+            texto: "Eres mi lugar favorito,mi refugio y mi paz.Con solo una mirada,me haces volar más allá.",
+            autor: "Me encantas"
+        },
+        {
+            texto: "A veces no lo digo,pero si supieras cuánto te pienso…te darías cuenta de que te amo incluso en los silencios.",
+            autor: "Te amo eternamente"
+        },
+        {
+            texto: "Eres la única historia que no quiero terminar.Porque si tú no estás… mi alma no sabe dónde habitar.",
+            autor: "Te extraño "
+        },
+        {
+            texto: "No quiero regalarte flores, quiero regalarte días en los que no te falte amor, ni mi voz diciendo: “Aquí estoy”.",
+            autor: "Florecitas tambien te regalare mi amor"
+        }
+    ],
+    cortos: [
+        {
+            texto: "Tú y yo. No hay más. No necesito más.",
+            autor: "Eres mi tesoro más preciado"
+        },
+        {
+            texto: "Podría conocer mil sonrisas,y aún así…mi favorita seguiría siendo la tuya.",
+            autor: "Ante todo el mundo, siempre te elegiré a ti"
+        },
+        {
+            texto: "Aunque estés lejos,hay días en los que juro que escucho tu alma tocando la mía.",
+            autor: "Te amo mi vida"
+        }
+    ]
+};
+
+function mostrarPoema(categoria) {
+    const poemaTexto = document.getElementById('poema-texto');
+    const poemaAutor = document.getElementById('poema-autor');
+    
+    const poemasCategoria = poemas[categoria];
+    const poemaAleatorio = poemasCategoria[Math.floor(Math.random() * poemasCategoria.length)];
+    
+    poemaTexto.textContent = poemaAleatorio.texto;
+    poemaAutor.textContent = `- ${poemaAleatorio.autor}`;
+}
+
+const navPoemas = document.querySelector('nav a[href="#poemas"]');
+navPoemas.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector('#poemas');
+    secciones.forEach(s => s.classList.add('hidden', 'animar-entrada'));
+    target.classList.remove('animar-entrada');
+    void target.offsetWidth;
+    target.classList.remove('hidden');
+    target.classList.add('animar-entrada');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+<script>
+    const respuestaTexto = document.getElementById('respuesta-texto');
+
+    const mensajesSi = [
+        "¡Mi vida! ¡Mi amor! ¡Mi todo! Gracias por esta alegría inmensa. ¡Este sí significa todo para mí! eres lo unico que tengo en mi vida ❤️",
+        "¡Mi corazón salta de alegría! ¡Gracias por decir que sí amorrrrrr! 🥰",
+        "¡Sabía que dirías que sí! ¡El mundo es más brillante contigo a mi lado! ✨",
+        "¡Me haces el hombre más feliz del universo! ¡Te amo infinitamente! 💖"
+    ];
+
+    const mensajesNo = [
+        "¡Ay, mi amor, esa respuesta es imposible! ¡Sabes que hacemos muy bonita pareja! 😉",
+        "Ese 'no' no lo acepto. ¡La respuesta correcta está en tu corazón, y es un 'Sí' grandoteeeeeee! 🥰",
+        "Te regalo un abrazo y un besote 😘​ para que cambies de opinión, porque no hay otra opción. Somos noviecitos. 😍",
+        "¡Ja! ¡Sabía que te ibas a reír! Pero en el fondo sabes que soy tu noviecito y me amas muchote aún, ¿verdad? 😜"
+    ];
+
+    function mostrarRespuesta(mensajes, animacion) {
+        respuestaTexto.style.opacity = '0';
+        respuestaTexto.style.transform = 'scale(0.9)';
+
+        setTimeout(() => {
+            const mensajeAleatorio = mensajes[Math.floor(Math.random() * mensajes.length)];
+            respuestaTexto.textContent = mensajeAleatorio;
+            respuestaTexto.style.opacity = '1';
+            respuestaTexto.style.transform = 'scale(1)';
+
+            if (animacion === 'confeti') {
+                crearConfeti();
+            }
+        }, 300);
+    }
+
+    function respuestaSi() {
+        mostrarRespuesta(mensajesSi, 'confeti');
+    }
+
+    function respuestaNo() {
+        mostrarRespuesta(mensajesNo, 'ninguna');
+    }
+
+    // Código para la animación de confeti (sin cambios)
+    function crearConfeti() {
+        const colores = ['#ff8fab', '#ff4d6d', '#ffd700', '#5d5dff'];
+        const emojis = ['💖', '✨', '❤️', '🌟', '🥰'];
+        for (let i = 0; i < 50; i++) {
+            const confeti = document.createElement('div');
+            confeti.classList.add('confeti');
+            confeti.textContent = emojis [Math.floor(Math.random() * emojis.length)];
+            confeti.style.position = 'fixed';
+            confeti.style.top = `-20px`;
+            confeti.style.left = `${Math.random() * 100}vw`;
+            confeti.style.color = colores [Math.floor(Math.random() * colores.length)];
+            confeti.style.fontSize = `${Math.random() * 10 + 10}px`;
+            confeti.style.opacity = '0';
+            confeti.style.animation = `caerConfeti 2s forwards ease-out ${Math.random() * 1.5}s`;
+            document.body.appendChild(confeti);
+
+            confeti.addEventListener('animationend', () => {
+                confeti.remove();
+            });
+        }
+    }
+
+    const styleSheetConfeti = document.createElement("style");
+    styleSheetConfeti.innerHTML = `@keyframes caerConfeti {
+        from { transform: translateY(0) rotate(0deg); opacity: 1; }
+        to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }`;
+    document.head.appendChild(styleSheetConfeti);
+</script>
+<script>
+        const frasesBonitas = [
+            "Eres mi sol en los días nublados.",
+            "Cada momento contigo es mi favorito.",
+            "Tu sonrisa es mi motivación diaria.",
+            "Contigo, el futuro es un lugar hermoso.",
+            "No necesito mil estrellas, solo necesito una: tú.",
+            "Eres la mejor parte de mi vida.",
+            "Mi corazón siempre te eligirá.",
+            "Tú y yo: una historia que quiero contar para siempre.",
+            "El amor verdadero no se encuentra, se construye. Y me encanta construir el nuestro.",
+            "Eres mi todo, mi razón de ser.",
+            "Te quiero con un amor que no tiene fin."
+        ];
+
+        document.getElementById('btn-frase').addEventListener('click', function() {
+            const fraseTexto = document.getElementById('texto-frase');
+            const indiceAleatorio = Math.floor(Math.random() * frasesBonitas.length);
+            fraseTexto.textContent = frasesBonitas[indiceAleatorio];
+        });
+    </script>
+</body>
+</html>
